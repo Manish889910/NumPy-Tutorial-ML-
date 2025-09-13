@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Tutorial - Interactive Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4dabf7;
+            --secondary-color: #1c7ed6;
+            --accent-color: #ff922b;
+            --dark-color: #212529;
+            --light-bg: #f8f9fa;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --comment-color: #1e5128;  /* Dark green color */
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero-section h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-input {
+            border-radius: 30px;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .search-results {
+            position: absolute;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            font-size: 1rem;
+        }
+        
+        .search-result-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .topic-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            display: none;
+            font-size: 1.4rem; /* Increased font size for content */
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .content-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .content-section p {
+            margin-bottom: 1rem;
+        }
+        
+        .content-section h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section ul, .content-section ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .content-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .code-block {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            border-left: 4px solid var(--accent-color);
+            white-space: pre-wrap;
+            font-size: 1rem; /* Keep code at original size */
+        }
+        
+        .code-block hr {
+            border: none;
+            border-top: 1px dashed #adb5bd;
+            margin: 0.75rem 0;
+        }
+        
+        .comment {
+            color: var(--comment-color);
+            font-style: italic;
+            font-weight: 700; /* Bold text */
+            font-size: 1.1rem;  /* Increased comment text size */
+        }
+        
+        .output-block {
+            background-color: #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            border-left: 4px solid #28a745;
+            white-space: pre-wrap;
+            font-size: 1rem; /* Keep output at original size */
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background-color: white;
+            padding: 0.75rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            gap: 0.5rem;
+        }
+        
+        .nav-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 50%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .nav-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .nav-button:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+        }
+        
+        .home-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 50%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .home-button:hover {
+            background-color: #e8590c;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                border-radius: 20px;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            
+            .nav-button, .home-button {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .content-section {
+                font-size: 1.2rem; /* Slightly smaller on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-calculator"></i> NumPy Tutorial
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="homeLink">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="aboutLink">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="hero-section">
+        <div class="container">
+            <h1>NumPy Interactive Tutorial</h1>
+            <p class="lead">Master the fundamentals of NumPy with our interactive guide</p>
+            
+            <div class="search-container mt-4">
+                <input type="text" class="form-control search-input" id="searchInput" placeholder="Search topics...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-4">
+        <!-- Topics Grid -->
+        <div id="topicsGrid" class="topics-grid">
+            <!-- Topics will be dynamically loaded here -->
+        </div>
+        <!-- Content Sections -->
+        <div id="contentContainer">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </div>
+    <!-- Navigation Buttons -->
+    <div class="navigation-buttons" id="navigationButtons" style="display: none;">
+        <button class="home-button" id="homeButton" title="Home">
+            <i class="bi bi-house-door"></i>
+        </button>
+        <button class="nav-button" id="prevButton" title="Previous">
+            <i class="bi bi-arrow-left"></i>
+        </button>
+        <button class="nav-button" id="nextButton" title="Next">
+            <i class="bi bi-arrow-right"></i>
+        </button>
+    </div>
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2023 NumPy Tutorial. All rights reserved.</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Topics data
+        const topics = [
+            {
+                id: 1,
+                title: "Import NumPy",
+                description: "Learn how to import NumPy library",
+                content: `
+                    <h2>Import NumPy</h2>
+                    <p>To use NumPy in your Python code, you first need to import it. The standard convention is to import it with the alias 'np'.</p>
+                    
+                    <div class="code-block">import numpy as np</div>
+                    
+                    <p>After importing, you can use NumPy functions by prefixing them with 'np.'.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Making an Array",
+                description: "Create arrays in NumPy",
+                content: `
+                    <h2>Making an Array</h2>
+                    <p>You can create a NumPy array using the <code>np.array()</code> function.</p>
+                    
+                    <div class="code-block"><span class="comment"># Creating a simple array</span>
+myArray = np.array([2, 4, 7, 8, 0])
+print(myArray)</div>
+                    
+                    <div class="output-block">[2 4 7 8 0]</div>
+                    
+                    <p>You can also create arrays without printing them immediately:</p>
+                    
+                    <div class="code-block"><span class="comment"># Creating another array</span>
+my_array = np.array([3, 0, 7, 8])
+my_array</div>
+                    
+                    <div class="output-block">array([3, 0, 7, 8])</div>
+                `
+            },
+            {
+                id: 3,
+                title: "Making Array by Random Values",
+                description: "Generate arrays with random values",
+                content: `
+                    <h2>Making Array by Random Values</h2>
+                    <p>You can create arrays with random integer values using <code>np.random.randint()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Syntax: np.random.randint(starting number, ending number, (size of array))</span>
+<hr>
+<span class="comment"># Create an 8x7 array with random integers between 0 and 9</span>
+arr1 = np.random.randint(0, 10, (8, 7))
+print(arr1)</div>
+                    
+                    <div class="output-block">[[5 8 2 3 9 4 1]
+ [7 0 3 8 4 6 9]
+ [2 5 1 9 7 3 8]
+ [4 6 0 2 5 8 3]
+ [9 1 7 4 6 2 5]
+ [3 8 5 1 9 7 4]
+ [6 2 9 5 1 8 3]
+ [7 4 0 6 2 9 5]]</div>
+                `
+            },
+            {
+                id: 4,
+                title: "Evenly Spaced Values (linspace)",
+                description: "Create arrays with evenly spaced values",
+                content: `
+                    <h2>Evenly Spaced Values (linspace)</h2>
+                    <p>You can create arrays with evenly spaced values using <code>np.linspace()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># np.linspace(start, end, size)</span>
+<span class="comment"># "start" and "end" is Range of numbers and "size" the no. of elements we want in array</span>
+<hr>
+<span class="comment"># Create 5 evenly spaced values between 10 and 30</span>
+arr1 = np.linspace(10, 30, 5)
+print(arr1)</div>
+                    
+                    <div class="output-block">[10. 15. 20. 25. 30.]</div>
+                    
+                    <div class="code-block"><span class="comment"># Create 4 evenly spaced values between 10 and 30</span>
+arr2 = np.linspace(10, 30, 4)
+print(arr2)</div>
+                    
+                    <div class="output-block">[10.         16.66666667 23.33333333 30.        ]</div>
+                `
+            },
+            {
+                id: 5,
+                title: "Array of Evenly Spaced Values (arange)",
+                description: "Create arrays with specified step values",
+                content: `
+                    <h2>Array of Evenly Spaced Values (arange)</h2>
+                    <p>You can create arrays with evenly spaced values specifying the step using <code>np.arange()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># np.arange(start, end, step)</span>
+<span class="comment"># the "step" is the value which specify the space between the array elements</span>
+<hr>
+<span class="comment"># Create array with step of 5</span>
+arr1 = np.arange(10, 30, 5)
+print(arr1)</div>
+                    
+                    <div class="output-block">[10 15 20 25]</div>
+                    
+                    <div class="code-block"><span class="comment"># Create array with step of 4</span>
+arr2 = np.arange(10, 30, 4)
+print(arr2)</div>
+                    
+                    <div class="output-block">[10 14 18 22 26]</div>
+                `
+            },
+            {
+                id: 6,
+                title: "Converting List to NumPy",
+                description: "Convert Python lists to NumPy arrays",
+                content: `
+                    <h2>Converting List to NumPy</h2>
+                    <p>You can easily convert a Python list to a NumPy array.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a Python list</span>
+list1 = [10, 20, 30, 40]
+<hr>
+<span class="comment"># Convert list to NumPy array</span>
+array = np.array(list1)
+print(array)
+<hr>
+<span class="comment"># Check the type</span>
+type(array)</div>
+                    
+                    <div class="output-block">[10 20 30 40]
+numpy.ndarray</div>
+                `
+            },
+            {
+                id: 7,
+                title: "Array Dimensions",
+                description: "Check dimensions of an array",
+                content: `
+                    <h2>Array Dimensions</h2>
+                    <p>You can check the number of dimensions of an array using the <code>ndim</code> attribute.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a 1D array</span>
+array_1d = np.array([1, 2, 3, 4])
+<hr>
+<span class="comment"># Create a 2D array</span>
+array_2d = np.array([[1, 2, 3], [4, 5, 6]])
+<hr>
+print("1D array dimensions:", array_1d.ndim)
+print("2D array dimensions:", array_2d.ndim)</div>
+                    
+                    <div class="output-block">1D array dimensions: 1
+2D array dimensions: 2</div>
+                `
+            },
+            {
+                id: 8,
+                title: "Array Size",
+                description: "Determine the size of an array",
+                content: `
+                    <h2>Array Size</h2>
+                    <p>You can check the total number of elements in an array using the <code>size</code> attribute.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a 2D array</span>
+array = np.array([[1, 2, 3], [4, 5, 6]])
+<hr>
+print("Array size:", array.size)</div>
+                    
+                    <div class="output-block">Array size: 6</div>
+                `
+            },
+            {
+                id: 9,
+                title: "Array Data Type",
+                description: "Check the data type of an array",
+                content: `
+                    <h2>Array Data Type</h2>
+                    <p>You can check the data type of the elements in an array using the <code>dtype</code> attribute.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an integer array</span>
+array_int = np.array([1, 2, 3])
+<hr>
+<span class="comment"># Create a float array</span>
+array_float = np.array([1.0, 2.0, 3.0])
+<hr>
+print("Integer array dtype:", array_int.dtype)
+print("Float array dtype:", array_float.dtype)</div>
+                    
+                    <div class="output-block">Integer array dtype: int64
+Float array dtype: float64</div>
+                `
+            },
+            {
+                id: 10,
+                title: "Array Operations",
+                description: "Perform arithmetic operations on arrays",
+                content: `
+                    <h2>Array Operations</h2>
+                    <p>NumPy provides functions for element-wise arithmetic operations.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create two arrays</span>
+a = np.array([10, 20, 30])
+b = np.array([2, 4, 5])
+<hr>
+print("Addition:", np.add(a, b))
+print("Subtraction:", np.subtract(a, b))
+print("Multiplication:", np.multiply(a, b))
+print("Division:", np.divide(a, b))</div>
+                    
+                    <div class="output-block">Addition: [12 24 35]
+Subtraction: [ 8 16 25]
+Multiplication: [ 20  80 150]
+Division: [5. 5. 6.]</div>
+                `
+            },
+            {
+                id: 11,
+                title: "Min and Max Values",
+                description: "Find minimum and maximum values in an array",
+                content: `
+                    <h2>Min and Max Values</h2>
+                    <p>You can find the minimum and maximum values in an array using <code>np.min()</code> and <code>np.max()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+array = np.array([10, 30, 20, 50, 40])
+<hr>
+print("Minimum value:", np.min(array))
+print("Maximum value:", np.max(array))</div>
+                    
+                    <div class="output-block">Minimum value: 10
+Maximum value: 50</div>
+                `
+            },
+            {
+                id: 12,
+                title: "Variance and Standard Deviation",
+                description: "Calculate statistical measures of an array",
+                content: `
+                    <h2>Variance and Standard Deviation</h2>
+                    <p>You can calculate the variance and standard deviation of an array using <code>np.var()</code> and <code>np.std()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+array = np.array([10, 20, 30, 40, 50])
+<hr>
+print("Variance:", np.var(array))
+print("Standard Deviation:", np.std(array))</div>
+                    
+                    <div class="output-block">Variance: 200.0
+Standard Deviation: 14.142135623730951</div>
+                `
+            },
+            {
+                id: 13,
+                title: "Transpose",
+                description: "Transpose arrays to swap axes",
+                content: `
+                    <h2>Transpose</h2>
+                    <p>You can transpose an array using <code>np.transpose()</code> to swap rows and columns.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a 2D array</span>
+arr = np.array([[10, 20, 30, 40], [90, 80, 70, 60]])
+print("Original array shape:", arr.shape)
+<hr>
+<span class="comment"># Transpose the array</span>
+trans = np.transpose(arr)
+print("Transposed array:")
+print(trans)
+print("Transposed array shape:", trans.shape)</div>
+                    
+                    <div class="output-block">Original array shape: (2, 4)
+Transposed array:
+[[10 90]
+ [20 80]
+ [30 70]
+ [40 60]]
+Transposed array shape: (4, 2)</div>
+                `
+            },
+            {
+                id: 14,
+                title: "Reshaping Arrays",
+                description: "Change the shape of arrays",
+                content: `
+                    <h2>Reshaping Arrays</h2>
+                    <p>You can reshape an array using the <code>reshape()</code> method.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a 4x7 array with random values</span>
+arr1 = np.random.randint(1, 10, (4, 7))
+print("Original array:")
+print(arr1)
+<hr>
+<span class="comment"># Reshape to 7x4</span>
+reshape = arr1.reshape(7, 4)
+print("Reshaped array (7, 4):")
+print(reshape)</div>
+                    
+                    <div class="output-block">Original array:
+[[5 8 2 3 9 4 1]
+ [7 0 3 8 4 6 9]
+ [2 5 1 9 7 3 8]
+ [4 6 0 2 5 8 3]]
+Reshaped array (7, 4):
+[[5 8 2 3]
+ [9 4 1 7]
+ [0 3 8 4]
+ [6 9 2 5]
+ [1 9 7 3]
+ [8 4 6 0]
+ [2 5 8 3]]</div>
+                    
+                    <div class="code-block"><span class="comment"># Using -1 to automatically calculate the dimension</span>
+arr1 = np.random.randint(1, 10, (4, 7))
+print("Original array shape:", arr1.shape)
+<hr>
+<span class="comment"># Reshape with -1 to auto-calculate</span>
+reshape = arr1.reshape(14, -1)
+print("Reshaped array shape:", reshape.shape)</div>
+                    
+                    <div class="output-block">Original array shape: (4, 7)
+Reshaped array shape: (14, 2)</div>
+                `
+            },
+            {
+                id: 15,
+                title: "Defining Array Size",
+                description: "Specify the size and data type of arrays",
+                content: `
+                    <h2>Defining Array Size</h2>
+                    <p>You can define the size and data type of an array when creating it.</p>
+                    
+                    <div class="code-block"><span class="comment"># Define array with specific data type</span>
+my_array = np.array([2, 2, 3, 3], np.int8)
+print(my_array)
+<hr>
+print("Data type:", my_array.dtype)</div>
+                    
+                    <div class="output-block">[2 2 3 3]
+Data type: int8</div>
+                `
+            },
+            {
+                id: 16,
+                title: "List vs NumPy Performance",
+                description: "Compare performance of Python lists and NumPy arrays",
+                content: `
+                    <h2>List vs NumPy Performance</h2>
+                    <p>NumPy arrays are significantly faster than Python lists for numerical operations.</p>
+                    
+                    <div class="code-block"><span class="comment"># Import process_time to measure performance</span>
+from time import process_time
+<hr>
+<span class="comment"># List Time taken</span>
+python_list = [i for i in range(1000000)]
+start_time = process_time()
+python_list = [i + 5 for i in python_list]
+end_time = process_time()
+print("Time taken by Python list:", end_time - start_time)</div>
+                    
+                    <div class="output-block">Time taken by Python list: 0.0625</div>
+                    
+                    <div class="code-block"><span class="comment"># NumPy time taken</span>
+np_array = np.array([i for i in range(100000)])
+start_time = process_time()
+np_array = [i + 5 for i in np_array]
+end_time = process_time()
+print("Time taken by NumPy array:", end_time - start_time)</div>
+                    
+                    <div class="output-block">Time taken by NumPy array: 0.015625</div>
+                    
+                    <p>Note: NumPy operations are optimized for performance, especially when using vectorized operations instead of loops.</p>
+                `
+            },
+            {
+                id: 17,
+                title: "Ravel and Flatten",
+                description: "Convert multi-dimensional arrays to 1D",
+                content: `
+                    <h2>Ravel and Flatten</h2>
+                    <p>Both <code>ravel()</code> and <code>flatten()</code> convert multi-dimensional arrays to 1D, but they work differently.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a 2D array</span>
+arr1 = np.array([[1, 2, 3, 4], [0, 9, 8, 10]])
+print("Original array:")
+print(arr1)
+<hr>
+<span class="comment"># Use ravel() to flatten</span>
+print("Ravel result:")
+print(arr1.ravel())
+<hr>
+<span class="comment"># Use flatten() to flatten</span>
+print("Flatten result:")
+print(arr1.flatten())</div>
+                    
+                    <div class="output-block">Original array:
+[[ 1  2  3  4]
+ [ 0  9  8 10]]
+Ravel result:
+[ 1  2  3  4  0  9  8 10]
+Flatten result:
+[ 1  2  3  4  0  9  8 10]</div>
+                    
+                    <p><strong>Difference:</strong> <code>ravel()</code> returns a view of the original array when possible, while <code>flatten()</code> always returns a copy. This means changes to a raveled array may affect the original array, but changes to a flattened array won't.</p>
+                `
+            },
+            {
+                id: 18,
+                title: "Insert",
+                description: "Insert values into arrays",
+                content: `
+                    <h2>Insert</h2>
+                    <p>You can insert values into an array at specific positions using <code>np.insert()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create a 1D array</span>
+arr1 = np.array([10, 20, 30, 40, 70])
+print("Original array:")
+print(arr1)
+<hr>
+<span class="comment"># Insert 100 at index 1</span>
+new_arr = np.insert(arr1, 1, 100, axis=0)
+print("Array after insertion:")
+print(new_arr)</div>
+                    
+                    <div class="output-block">Original array:
+[10 20 30 40 70]
+Array after insertion:
+[ 10 100  20  30  40  70]</div>
+                    
+                    <div class="code-block"><span class="comment"># Inserting in 2D array</span>
+arr1 = np.array([[1, 2, 3, 4], [0, 9, 8, 7]])
+print("Original 2D array:")
+print(arr1)
+<hr>
+<span class="comment"># Insert along rows (axis=0)</span>
+new_arr = np.insert(arr1, 1, 200, axis=0)
+print("After inserting row:")
+print(new_arr)
+<hr>
+<span class="comment"># Insert along columns (axis=1)</span>
+new_arr = np.insert(arr1, 1, 200, axis=1)
+print("After inserting column:")
+print(new_arr)
+<hr>
+<span class="comment"># Insert with axis=None (flattens the array)</span>
+new_arr = np.insert(arr1, 1, 200, axis=None)
+print("After inserting with axis=None:")
+print(new_arr)</div>
+                    
+                    <div class="output-block">Original 2D array:
+[[1 2 3 4]
+ [0 9 8 7]]
+After inserting row:
+[[  1   2   3   4]
+ [200 200 200 200]
+ [  0   9   8   7]]
+After inserting column:
+[[  1 200   2   3   4]
+ [  0 200   9   8   7]]
+After inserting with axis=None:
+[  1 200   2   3   4   0   9   8   7]</div>
+                `
+            },
+            {
+                id: 19,
+                title: "Stacking",
+                description: "Stack arrays vertically and horizontally",
+                content: `
+                    <h2>Stacking</h2>
+                    <p>You can stack arrays vertically using <code>vstack()</code> and horizontally using <code>hstack()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create two arrays</span>
+arr_1 = np.array([1, 2, 3, 4])
+arr_2 = np.array([0, 9, 8, 7])
+<hr>
+<span class="comment"># Vertical stacking</span>
+new_stacking = np.vstack((arr_1, arr_2))
+print("Vertical stacking:")
+print(new_stacking)
+<hr>
+<span class="comment"># Horizontal stacking</span>
+new_stacking = np.hstack((arr_1, arr_2))
+print("Horizontal stacking:")
+print(new_stacking)</div>
+                    
+                    <div class="output-block">Vertical stacking:
+[[1 2 3 4]
+ [0 9 8 7]]
+Horizontal stacking:
+[1 2 3 4 0 9 8 7]</div>
+                `
+            },
+            {
+                id: 20,
+                title: "Splitting",
+                description: "Split arrays into sub-arrays",
+                content: `
+                    <h2>Splitting</h2>
+                    <p>You can split arrays into sub-arrays using <code>split()</code>, <code>vsplit()</code>, and <code>hsplit()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Equal split</span>
+arr1 = np.array([10, 20, 30, 40, 70, 80, 90, 100])
+equal_split_arr = np.split(arr1, 2)
+print("Equal split:")
+print(equal_split_arr)</div>
+                    
+                    <div class="output-block">Equal split:
+[array([10, 20, 30, 40]), array([ 70,  80,  90, 100])]</div>
+                    
+                    <div class="code-block"><span class="comment"># Vertical split</span>
+arr1 = np.array([[10, 20, 30, 40], [70, 80, 90, 100]])
+vsplit = np.vsplit(arr1, 2)
+print("Vertical split:")
+print(vsplit)</div>
+                    
+                    <div class="output-block">Vertical split:
+[array([[10, 20, 30, 40]]), array([[ 70,  80,  90, 100]])]</div>
+                    
+                    <div class="code-block"><span class="comment"># Horizontal split</span>
+arr1 = np.array([[10, 20, 30, 40, 11, 20], [21, 40, 70, 80, 90, 100]])
+hsplit = np.hsplit(arr1, 3)
+print("Horizontal split:")
+print(hsplit)</div>
+                    
+                    <div class="output-block">Horizontal split:
+[array([[10, 20],
+       [21, 40]]), array([[30, 40],
+       [70, 80]]), array([[11, 20],
+       [90, 100]])]</div>
+                `
+            },
+            {
+                id: 21,
+                title: "Broadcasting",
+                description: "Perform operations on arrays of different shapes",
+                content: `
+                    <h2>Broadcasting</h2>
+                    <p>Broadcasting is a NumPy mechanism that allows operations on arrays of different shapes.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array of prices</span>
+price = np.array([100, 200, 300, 400, 700, 800])
+discount = 10    <span class="comment"># 10% discount we have to apply on price</span>
+<hr>
+apply_discount_price = price - (price * discount / 100)   <span class="comment"># no need of running loop</span>
+print("Original prices:", price)
+print("Prices after 10% discount:", apply_discount_price)</div>
+                    
+                    <div class="output-block">Original prices: [100 200 300 400 700 800]
+Prices after 10% discount: [ 90. 180. 270. 360. 630. 720.]</div>
+                `
+            },
+            {
+                id: 22,
+                title: "Handling Different Array Shapes",
+                description: "How NumPy handles arrays of different shapes",
+                content: `
+                    <h2>Handling Different Array Shapes</h2>
+                    <p>NumPy can handle arrays of different shapes through broadcasting, but there are rules that must be followed.</p>
+                    
+                    <div class="code-block"><span class="comment"># Matching arrays</span>
+arr1 = np.array([1, 2, 3, 4])
+arr2 = np.array([10, 20, 30, 40])
+result = arr1 + arr2  <span class="comment"># adding 2 arrays of same size and of same shape</span>
+print("Result of adding same shape arrays:", result)
+print("Shape of arr1:", np.shape(arr1))</div>
+                    
+                    <div class="output-block">Result of adding same shape arrays: [11 22 33 44]
+Shape of arr1: (4,)</div>
+                    
+                    <div class="code-block"><span class="comment"># Expanding Single Elements</span>
+arr1 = np.array([1, 2, 3, 4])
+arr2 = np.array([10])
+result = arr1 + arr2  <span class="comment"># here we have added 2 arrays of different size and in output 10 will be added with all the elements of 1st array</span>
+print("Result of broadcasting scalar:", result)</div>
+                    
+                    <div class="output-block">Result of broadcasting scalar: [11 12 13 14]</div>
+                    
+                    <div class="code-block"><span class="comment"># Incompatible Shapes</span>
+arr_1D = np.array([[1, 2, 3, 4], [10, 20, 30, 40]])
+arr_2D = np.array([10, 10])
+<span class="comment"># This will throw an error because of incompatible shape</span>
+<span class="comment"># result = arr_1D + arr_2D</span>
+<span class="comment"># print(result)  # in result it give value error because of incompatible shape</span></div>
+                    
+                    <div class="output-block"><span class="comment"># The above code would produce:</span>
+<span class="comment"># ValueError: operands could not be broadcast together with shapes (2,4) (2,)</span></div>
+                    
+                    <div class="code-block"><span class="comment"># Solution: Reshape arrays to compatible dimensions</span>
+arr_1D = np.array([1, 2, 3, 4])
+arr_2D = np.array([10, 10])
+reshaping_arr_1D = np.reshape(arr_1D, (2, 2))  <span class="comment"># here we will reshape of (4,) shape into shape of (2,2)</span>
+result = reshaping_arr_1D + arr_2D
+print("Reshaped array:")
+print(reshaping_arr_1D)
+print("Result after reshaping:")
+print(result)</div>
+                    
+                    <div class="output-block">Reshaped array:
+[[1 2]
+ [3 4]]
+Result after reshaping:
+[[11 12]
+ [13 14]]</div>
+                `
+            },
+            {
+                id: 23,
+                title: "Filtering Arrays",
+                description: "Filter arrays using various methods",
+                content: `
+                    <h2>Filtering Arrays</h2>
+                    <p>There are several ways to filter arrays in NumPy:</p>
+                    
+                    <h3>1) Ravel:</h3>
+                    <p>If we make changes in an array then it gives the view of the original array with modification.</p>
+                    
+                    <h3>2) Flatten:</h3>
+                    <p>If we make changes in an array it creates a copy of the original array with modification.</p>
+                    
+                    <h3>3) Insert:</h3>
+                    <p>Insert specific value at specific position.</p>
+                    
+                    <div class="code-block"><span class="comment"># Inserting in 2D array</span>
+arr1 = np.array([[1, 2, 3, 4], [0, 9, 8, 7]])
+print("Original array:")
+print(arr1)
+<hr>
+<span class="comment"># Insert along rows (axis=0)</span>
+new_arr = np.insert(arr1, 1, 200, axis=0)
+print("After inserting row:")
+print(new_arr)
+<hr>
+<span class="comment"># Insert along columns (axis=1)</span>
+new_arr = np.insert(arr1, 1, 200, axis=1)
+print("After inserting column:")
+print(new_arr)
+<hr>
+<span class="comment"># Insert with axis=None (flattens the array)</span>
+new_arr = np.insert(arr1, 1, 200, axis=None)
+print("After inserting with axis=None:")
+print(new_arr)</div>
+                    
+                    <div class="output-block">Original array:
+[[1 2 3 4]
+ [0 9 8 7]]
+After inserting row:
+[[  1   2   3   4]
+ [200 200 200 200]
+ [  0   9   8   7]]
+After inserting column:
+[[  1 200   2   3   4]
+ [  0 200   9   8   7]]
+After inserting with axis=None:
+[  1 200   2   3   4   0   9   8   7]</div>
+                `
+            },
+            {
+                id: 24,
+                title: "Vectorization",
+                description: "Perform operations without explicit loops",
+                content: `
+                    <h2>Vectorization</h2>
+                    <p>Vectorization is the process of performing operations on entire arrays without using explicit loops.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create three arrays</span>
+arr1 = np.array([1, 3, 2, 4])
+arr2 = np.array([4, 5, 6, 7])
+arr3 = np.array([0, 9, 8, 7])
+<hr>
+<span class="comment"># Multiply arrays element-wise without using loops</span>
+multiply = arr1 * arr2 * arr3  <span class="comment"># this operation got performed to get multiple of arrays element without using loop</span>
+print("Result of vectorized multiplication:")
+print(multiply)</div>
+                    
+                    <div class="output-block">Result of vectorized multiplication:
+[  0 135  96 196]</div>
+                `
+            },
+            {
+                id: 25,
+                title: "Broadcasting vs Vectorization",
+                description: "Compare broadcasting and vectorization",
+                content: `
+                    <h2>Broadcasting vs Vectorization</h2>
+                    
+                    <h3>Broadcasting:</h3>
+                    <ul>
+                        <li>It expands smaller size arrays into larger arrays to match their size for performing operations.</li>
+                        <li>Faster than loops.</li>
+                        <li>Reshape both arrays to compatible dimensions.</li>
+                        <li>Avoiding explicit loops, making the operation more efficient.</li>
+                    </ul>
+                    
+                    <h3>Vectorization:</h3>
+                    <ul>
+                        <li>Apply on entire array in single time.</li>
+                        <li>100X faster than loops.</li>
+                        <li>Uses in matrix operations.</li>
+                    </ul>
+                    
+                    <div class="code-block"><span class="comment"># Broadcasting example</span>
+arr1 = np.array([[1, 2, 3], [4, 5, 6]])
+scalar = 10
+result = arr1 + scalar  <span class="comment"># Broadcasting scalar to array shape</span>
+print("Broadcasting result:")
+print(result)
+<hr>
+<span class="comment"># Vectorization example</span>
+arr2 = np.array([1, 2, 3])
+arr3 = np.array([4, 5, 6])
+result = arr2 * arr3  <span class="comment"># Vectorized operation</span>
+print("Vectorization result:")
+print(result)</div>
+                    
+                    <div class="output-block">Broadcasting result:
+[[11 12 13]
+ [14 15 16]]
+Vectorization result:
+[ 4 10 18]</div>
+                `
+            },
+            {
+                id: 26,
+                title: "Handling Missing Values",
+                description: "Deal with NaN and infinite values",
+                content: `
+                    <h2>Handling Missing Values</h2>
+                    <p>NumPy provides functions to handle missing values (NaN) and infinite values.</p>
+                    
+                    <h3>There are 3 in-built functions:</h3>
+                    <ol>
+                        <li><code>np.isnan(array)</code> - Not A Number (NaN): used to detect missing values in a dataset</li>
+                        <li><code>np.nan_to_num(array)</code> - used to replace missing values with specified elements</li>
+                        <li><code>np.isinf(array, posinf, neginf)</code> - is Infinity (isinf): detects infinity values</li>
+                    </ol>
+                    
+                    <div class="code-block"><span class="comment"># Detecting NaN values</span>
+arr1 = np.array([1, 2, np.nan, 4, np.nan, 8, 9, np.nan, 10])
+detecting = np.isnan(arr1)  <span class="comment"># if there is any missing value then it will print true</span>
+print("Detecting NaN values:")
+print(detecting)</div>
+                    
+                    <div class="output-block">Detecting NaN values:
+[False False  True False  True False False  True False]</div>
+                    
+                    <div class="code-block"><span class="comment"># Replacing NaN values</span>
+arr1 = np.array([1, 2, np.nan, 4, np.nan, 8, 9, np.nan, 10])
+cleaned_arr = np.nan_to_num(arr1, nan=100)  <span class="comment"># replaced values by 100</span>
+print("Array after replacing NaN with 100:")
+print(cleaned_arr)</div>
+                    
+                    <div class="output-block">Array after replacing NaN with 100:
+[  1.   2. 100.   4. 100.   8.   9. 100.  10.]</div>
+                    
+                    <div class="code-block"><span class="comment"># Finding infinity values</span>
+arr1 = np.array([1, 2, np.inf, 4, np.inf, 8, 9, -np.inf, 10])
+detecting = np.isinf(arr1)
+print("Detecting infinite values:")
+print(detecting)
+<hr>
+<span class="comment"># Replace infinity values</span>
+clear_data = np.nan_to_num(arr1, posinf=200, neginf=-300)
+print("Array after replacing infinite values:")
+print(clear_data)</div>
+                    
+                    <div class="output-block">Detecting infinite values:
+[False False  True False  True False False  True False]
+Array after replacing infinite values:
+[   1.    2.  200.    4.  200.    8.    9. -300.   10.]</div>
+                `
+            },
+            {
+                id: 27,
+                title: "Slicing",
+                description: "Extract portions of arrays",
+                content: `
+                    <h2>Slicing</h2>
+                    <p>Slicing allows you to extract portions of arrays using the syntax <code>array[start:end:step]</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+arr = np.array([10, 20, 30, 40, 50, 60, 70, 80])
+<hr>
+<span class="comment"># Slice from index 2 to 5</span>
+slice1 = arr[2:5]
+print("Slice from index 2 to 5:", slice1)
+<hr>
+<span class="comment"># Slice from beginning to index 4</span>
+slice2 = arr[:4]
+print("Slice from beginning to index 4:", slice2)
+<hr>
+<span class="comment"># Slice from index 3 to end</span>
+slice3 = arr[3:]
+print("Slice from index 3 to end:", slice3)
+<hr>
+<span class="comment"># Slice with step 2</span>
+slice4 = arr[::2]
+print("Slice with step 2:", slice4)
+<hr>
+<span class="comment"># Slice from index 1 to 6 with step 2</span>
+slice5 = arr[1:6:2]
+print("Slice from index 1 to 6 with step 2:", slice5)</div>
+                    
+                    <div class="output-block">Slice from index 2 to 5: [30 40 50]
+Slice from beginning to index 4: [10 20 30 40]
+Slice from index 3 to end: [40 50 60 70 80]
+Slice with step 2: [10 30 50 70]
+Slice from index 1 to 6 with step 2: [20 40 60]</div>
+                `
+            },
+            {
+                id: 28,
+                title: "Fancy Indexing",
+                description: "Select multiple elements at once",
+                content: `
+                    <h2>Fancy Indexing</h2>
+                    <p>Fancy indexing allows you to select multiple elements at once by passing an array of indices.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+arr = np.array([10, 20, 30, 40, 70, 80])
+<hr>
+<span class="comment"># Select elements at indices 1, 2, and 1 again</span>
+result = arr[[1, 2, 1]]
+print("Fancy indexing result:", result)</div>
+                    
+                    <div class="output-block">Fancy indexing result: [20 30 20]</div>
+                    
+                    <div class="code-block"><span class="comment"># With 2D arrays</span>
+arr2d = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])
+<hr>
+<span class="comment"># Select rows 0 and 2</span>
+rows = arr2d[[0, 2]]
+print("Selected rows:")
+print(rows)
+<hr>
+<span class="comment"># Select elements at (0,1), (1,2), and (2,0)</span>
+elements = arr2d[[0, 1, 2], [1, 2, 0]]
+print("Selected elements:", elements)</div>
+                    
+                    <div class="output-block">Selected rows:
+[[10 20 30]
+ [70 80 90]]
+Selected elements: [20 60 70]</div>
+                `
+            },
+            {
+                id: 29,
+                title: "Boolean Masking",
+                description: "Filter elements based on conditions",
+                content: `
+                    <h2>Boolean Masking</h2>
+                    <p>Boolean masking allows you to filter elements based on conditions.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+arr = np.array([10, 20, 30, 40, 70, 80])
+<hr>
+<span class="comment"># Create a boolean mask for elements greater than 30</span>
+mask = arr > 30
+print("Boolean mask:", mask)
+<hr>
+<span class="comment"># Apply the mask to filter elements</span>
+filtered = arr[mask]
+print("Filtered elements (greater than 30):", filtered)
+<hr>
+<span class="comment"># Direct filtering without creating a mask variable</span>
+filtered_direct = arr[arr > 30]
+print("Direct filtered result:", filtered_direct)</div>
+                    
+                    <div class="output-block">Boolean mask: [False False False  True  True  True]
+Filtered elements (greater than 30): [40 70 80]
+Direct filtered result: [40 70 80]</div>
+                    
+                    <div class="code-block"><span class="comment"># Combining conditions</span>
+arr = np.array([10, 20, 30, 40, 70, 80])
+<hr>
+<span class="comment"># Elements greater than 20 AND less than 70</span>
+filtered = arr[(arr > 20) & (arr < 70)]
+print("Elements between 20 and 70:", filtered)
+<hr>
+<span class="comment"># Elements less than 30 OR greater than 70</span>
+filtered = arr[(arr < 30) | (arr > 70)]
+print("Elements less than 30 or greater than 70:", filtered)</div>
+                    
+                    <div class="output-block">Elements between 20 and 70: [30 40]
+Elements less than 30 or greater than 70: [10 20 80]</div>
+                `
+            },
+            {
+                id: 30,
+                title: "Append",
+                description: "Add elements to the end of arrays",
+                content: `
+                    <h2>Append</h2>
+                    <p>If you want to add any element at the end of the array, then use <code>np.append()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+arr = np.array([10, 20, 30, 40])
+print("Original array:", arr)
+<hr>
+<span class="comment"># Append a single element</span>
+new_arr = np.append(arr, 50)
+print("After appending 50:", new_arr)
+<hr>
+<span class="comment"># Append multiple elements</span>
+new_arr = np.append(arr, [50, 60, 70])
+print("After appending multiple elements:", new_arr)</div>
+                    
+                    <div class="output-block">Original array: [10 20 30 40]
+After appending 50: [10 20 30 40 50]
+After appending multiple elements: [10 20 30 40 50 60 70]</div>
+                    
+                    <div class="code-block"><span class="comment"># Appending to 2D arrays</span>
+arr2d = np.array([[10, 20, 30], [40, 50, 60]])
+print("Original 2D array:")
+print(arr2d)
+<hr>
+<span class="comment"># Append a row</span>
+new_arr = np.append(arr2d, [[70, 80, 90]], axis=0)
+print("After appending a row:")
+print(new_arr)
+<hr>
+<span class="comment"># Append a column</span>
+new_arr = np.append(arr2d, [[100], [200]], axis=1)
+print("After appending a column:")
+print(new_arr)</div>
+                    
+                    <div class="output-block">Original 2D array:
+[[10 20 30]
+ [40 50 60]]
+After appending a row:
+[[10 20 30]
+ [40 50 60]
+ [70 80 90]]
+After appending a column:
+[[ 10  20  30 100]
+ [ 40  50  60 200]]</div>
+                `
+            },
+            {
+                id: 31,
+                title: "Concatenation",
+                description: "Join arrays along an axis",
+                content: `
+                    <h2>Concatenation</h2>
+                    <p>Concatenation allows you to join arrays along a specified axis using <code>np.concatenate()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create two 1D arrays</span>
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+<hr>
+<span class="comment"># Concatenate along the first axis (default)</span>
+result = np.concatenate((arr1, arr2))
+print("Concatenated 1D arrays:", result)
+<hr>
+<span class="comment"># 2D arrays</span>
+arr1 = np.array([[1, 2], [3, 4]])
+arr2 = np.array([[5, 6], [7, 8]])
+<hr>
+<span class="comment"># Concatenate along rows (axis=0)</span>
+result_rows = np.concatenate((arr1, arr2), axis=0)
+print("Concatenated along rows:")
+print(result_rows)
+<hr>
+<span class="comment"># Concatenate along columns (axis=1)</span>
+result_cols = np.concatenate((arr1, arr2), axis=1)
+print("Concatenated along columns:")
+print(result_cols)</div>
+                    
+                    <div class="output-block">Concatenated 1D arrays: [1 2 3 4 5 6]
+Concatenated along rows:
+[[1 2]
+ [3 4]
+ [5 6]
+ [7 8]]
+Concatenated along columns:
+[[1 2 5 6]
+ [3 4 7 8]]</div>
+                `
+            },
+            {
+                id: 32,
+                title: "Removing Elements",
+                description: "Delete elements from arrays",
+                content: `
+                    <h2>Removing Elements</h2>
+                    <p>You can delete elements from an array using <code>np.delete()</code>.</p>
+                    
+                    <div class="code-block"><span class="comment"># Create an array</span>
+arr = np.array([10, 20, 30, 40, 50, 60])
+print("Original array:", arr)
+<hr>
+<span class="comment"># Delete element at index 2</span>
+new_arr = np.delete(arr, 2)
+print("After deleting element at index 2:", new_arr)
+<hr>
+<span class="comment"># Delete multiple elements</span>
+new_arr = np.delete(arr, [1, 3, 5])
+print("After deleting elements at indices 1, 3, and 5:", new_arr)</div>
+                    
+                    <div class="output-block">Original array: [10 20 30 40 50 60]
+After deleting element at index 2: [10 20 40 50 60]
+After deleting elements at indices 1, 3, and 5: [10 30 50]</div>
+                    
+                    <div class="code-block"><span class="comment"># Deleting from 2D arrays</span>
+arr2d = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])
+print("Original 2D array:")
+print(arr2d)
+<hr>
+<span class="comment"># Delete row at index 1</span>
+new_arr = np.delete(arr2d, 1, axis=0)
+print("After deleting row at index 1:")
+print(new_arr)
+<hr>
+<span class="comment"># Delete column at index 2</span>
+new_arr = np.delete(arr2d, 2, axis=1)
+print("After deleting column at index 2:")
+print(new_arr)</div>
+                    
+                    <div class="output-block">Original 2D array:
+[[10 20 30]
+ [40 50 60]
+ [70 80 90]]
+After deleting row at index 1:
+[[10 20 30]
+ [70 80 90]]
+After deleting column at index 2:
+[[10 20]
+ [40 50]
+ [70 80]]</div>
+                `
+            }
+        ];
+        // Current state
+        let currentTopicIndex = -1;
+        let showingContent = false;
+        // DOM elements
+        const topicsGrid = document.getElementById('topicsGrid');
+        const contentContainer = document.getElementById('contentContainer');
+        const navigationButtons = document.getElementById('navigationButtons');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const homeButton = document.getElementById('homeButton');
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+        const homeLink = document.getElementById('homeLink');
+        // Initialize the app
+        function init() {
+            renderTopicsGrid();
+            setupEventListeners();
+        }
+        // Render topics grid
+        function renderTopicsGrid() {
+            topicsGrid.innerHTML = '';
+            topics.forEach(topic => {
+                const topicCard = document.createElement('div');
+                topicCard.className = 'topic-card';
+                topicCard.innerHTML = `
+                    <h3>${topic.title}</h3>
+                    <p>${topic.description}</p>
+                `;
+                topicCard.addEventListener('click', () => showTopic(topic.id - 1));
+                topicsGrid.appendChild(topicCard);
+            });
+        }
+        // Show topic content
+        function showTopic(index) {
+            currentTopicIndex = index;
+            showingContent = true;
+            
+            const topic = topics[index];
+            
+            // Hide topics grid and show content
+            topicsGrid.style.display = 'none';
+            navigationButtons.style.display = 'flex';
+            
+            // Clear previous content
+            contentContainer.innerHTML = '';
+            
+            // Create content section
+            const contentSection = document.createElement('div');
+            contentSection.className = 'content-section active';
+            contentSection.innerHTML = topic.content;
+            
+            contentContainer.appendChild(contentSection);
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        // Update navigation buttons state
+        function updateNavigationButtons() {
+            prevButton.disabled = currentTopicIndex <= 0;
+            nextButton.disabled = currentTopicIndex >= topics.length - 1;
+        }
+        // Show topics grid (home)
+        function showHome() {
+            showingContent = false;
+            currentTopicIndex = -1;
+            
+            topicsGrid.style.display = 'grid';
+            navigationButtons.style.display = 'none';
+            contentContainer.innerHTML = '';
+            
+            // Clear search
+            searchInput.value = '';
+            searchResults.style.display = 'none';
+        }
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation buttons
+            homeButton.addEventListener('click', showHome);
+            homeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showHome();
+            });
+            
+            prevButton.addEventListener('click', () => {
+                if (currentTopicIndex > 0) {
+                    showTopic(currentTopicIndex - 1);
+                }
+            });
+            
+            nextButton.addEventListener('click', () => {
+                if (currentTopicIndex < topics.length - 1) {
+                    showTopic(currentTopicIndex + 1);
+                }
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', handleSearch);
+            searchInput.addEventListener('focus', () => {
+                if (searchInput.value.trim() !== '') {
+                    searchResults.style.display = 'block';
+                }
+            });
+            
+            // Hide search results when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+        // Handle search
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (query === '') {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            const filteredTopics = topics.filter(topic => 
+                topic.title.toLowerCase().includes(query) || 
+                topic.description.toLowerCase().includes(query)
+            );
+            
+            if (filteredTopics.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">No topics found</div>';
+            } else {
+                searchResults.innerHTML = '';
+                filteredTopics.forEach(topic => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.textContent = topic.title;
+                    resultItem.addEventListener('click', () => {
+                        showTopic(topic.id - 1);
+                        searchResults.style.display = 'none';
+                        searchInput.value = '';
+                    });
+                    searchResults.appendChild(resultItem);
+                });
+            }
+            
+            searchResults.style.display = 'block';
+        }
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
